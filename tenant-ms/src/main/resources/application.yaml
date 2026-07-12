@@ -1,0 +1,30 @@
+server:
+  port: 8081 #api-gateway will be 8080 later
+
+spring:
+  application:
+    name: tenant-ms
+
+  #Database Configuration
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: root
+    password: rootpassword
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update #Auto-create tables
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  data:
+    redis:
+      host: localhost
+      posrt: 6379
+
+  cache:
+    type: redis
